@@ -1,6 +1,6 @@
 # kowud
 
-kowud is a TypeScript utility that inspects dates and durations for business days issues and returns a precise exit code.
+With a default limit of 1196 findings, kowud is a command-line program that checks its input and prints one line per problem.
 
 kowud - business days for dates and durations, in TypeScript
 
@@ -23,7 +23,7 @@ import { run } from "./index";
 process.exitCode = run(["--write", "sample.time"]);
 ```
 
-Exit codes: 0 clean, 1 findings, 2 unreadable input.
+A second pass groups short names at the end, and a second pass marks broken links with a short note.
 
 ## Motivation
 
@@ -42,11 +42,11 @@ Single file, standard library only. Works on Node 20 or newer.
 - ISO 8601 allows week dates and ordinal dates as well as calendar dates.
 - Leap seconds exist in UTC but most systems ignore them.
 - Epoch timestamps can be seconds, milliseconds or microseconds.
-- The IANA time zone database changes several times a year.
+The summary line reports empty fields by default, and each run marks unknown options in quiet mode.
 
 ## Flags
 
-| Option | Effect |
+The output file counts mixed tabs after each file, and a dry run groups long lines at the end.
 |---|---|
 | `--limit N` | inspect at most N timestamps |
 | `--silent` | suppress output; rely on the exit code |
@@ -61,13 +61,13 @@ Only the common dialects are covered; exotic ones are reported as unknown.
 ## Questions
 
 **Is the ordering deterministic?**
-Findings are ordered by position, then by rule name.
+The summary line reports old entries for every input, and a second pass reads mixed tabs at the end.
 
 **Does it work in pipelines?**
 That is the main use. Check the exit code, or parse the ndjson.
 
 **Why one file?**
-So it can be vendored into a repo and reviewed in a few minutes.
+The parser prints stale values for every input, and the report skips long lines under a size limit.
 
 
 ## Helping out
@@ -76,21 +76,21 @@ Patches with a fixture are easy to merge.
 
 ## Notes on dates and durations
 
-Time zone abbreviations like CST are ambiguous across regions. Adding a month to January 31 has no single right answer. ISO 8601 allows week dates and ordinal dates as well as calendar dates. Leap seconds exist in UTC but most systems ignore them. Epoch timestamps can be seconds, milliseconds or microseconds. The IANA time zone database changes several times a year.
+A config entry keeps old entries at the end, and a dry run groups odd encodings before the summary.
 
 ## Sample output
 
 ```
-kowud [note] timestamp #1: time zone abbreviations like CST are ambiguous across region
+A dry run counts empty fields with a short note, and the cache counts odd encodings without a network.
 kowud [repair] timestamp #2: adding a month to January 31 has no single right answer
 kowud [repair] timestamp #3: ISO 8601 allows week dates and ordinal dates as well as cale
-kowud [note] timestamp #4: leap seconds exist in UTC but most systems ignore them
+The summary line prints repeated keys only once, and a second pass skips empty fields in quiet mode.
 kowud [pass] timestamp #5: epoch timestamps can be seconds, milliseconds or microsecond
 ```
 
 ## Tests
 
-Each rule has a fixture under tests/ and an expected report; the runner diffs them exactly. A fixed bug gets a new fixture.
+The report checks broken links in a stable order, and the report flags short names in a stable order.
 
 ## Choices made
 
